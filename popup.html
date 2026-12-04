@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="28" height="28" />
+        <div>
+          <h1>Website Checker</h1>
+          <p>Reload until the page changes.</p>
+        </div>
+      </div>
+      <span class="state-pill" id="statePill" data-state="off">Off</span>
+    </header>
+
+    <main>
+      <form id="form">
+        <div class="field">
+          <label for="site">Site to watch</label>
+          <div class="row">
+            <input id="site" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" />
+            <button type="button" class="ghost" id="useCurrent">Current tab</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="condition">Stop when the text…</label>
+            <select id="condition">
+              <option value="disappears">disappears</option>
+              <option value="appears">appears</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="interval">Reload every (s)</label>
+            <input id="interval" type="number" min="3" max="86400" step="1" value="30" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="target">Watched text</label>
+          <textarea id="target" rows="2" placeholder="Text that signals the change" spellcheck="false"></textarea>
+          <p class="hint" id="targetHint"></p>
+        </div>
+
+        <details>
+          <summary>More options</summary>
+          <div class="details-body">
+            <div class="field">
+              <label for="session">Session-expired text <span class="optional">optional</span></label>
+              <input id="session" type="text" placeholder="e.g. Please sign in" spellcheck="false" />
+              <p class="hint">If this text appears, the watcher stops and alerts you instead of reloading.</p>
+            </div>
+
+            <div class="field">
+              <label for="jitter">Random delay up to (s)</label>
+              <input id="jitter" type="number" min="0" max="600" step="1" value="0" />
+              <p class="hint">Adds a random wait so reloads do not hit the site at a fixed rhythm.</p>
+            </div>
+
+            <div class="field">
+              <div class="switch-row">
+                <div>
+                  <label for="sound">Alert sound</label>
+                  <p class="hint">Plays the bundled cash sound, even in a background tab.</p>
+                </div>
+                <input id="sound" type="checkbox" class="switch" checked />
+              </div>
+              <div class="row volume-row" id="volumeRow">
+                <input id="volume" type="range" min="0" max="300" step="10" value="150" />
+                <span class="volume-value" id="volumeValue">150%</span>
+                <button type="button" class="ghost" id="testSound">Test</button>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <label for="notify">Desktop notification</label>
+                <p class="hint">Shows a notification when the condition is met.</p>
+              </div>
+              <input id="notify" type="checkbox" class="switch" checked />
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <label for="showBadge">On-page countdown</label>
+                <p class="hint">A small pill shows the next reload with a stop button.</p>
+              </div>
+              <input id="showBadge" type="checkbox" class="switch" checked />
+            </div>
+          </div>
+        </details>
+
+        <p class="message" id="message" role="status" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="save">Start watching</button>
+          <button type="button" class="secondary" id="stop">Stop</button>
+        </div>
+      </form>
+
+      <div class="status-card" id="statusCard" hidden>
+        <span class="dot" id="statusDot"></span>
+        <div class="status-text">
+          <strong id="statusLabel"></strong>
+          <span id="statusDetail"></span>
+        </div>
+      </div>
+
+      <button type="button" class="link" id="sample">Load the Lisbon consulate sample</button>
+    </main>
+
+    <footer>Only the site you add is accessed. Permission is requested when you start.</footer>
+
+    <script src="common.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

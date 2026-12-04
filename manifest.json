@@ -1,17 +1,27 @@
 {
-    "manifest_version": 2,
-    "name": "Refresher",
-    "version": "0.0.1",
-    "content_scripts": [{
-      "matches": [
-        "https://ec-lisboa.itamaraty.gov.br/*"
-      ],
-      "js": ["jquery.min.js", "refresher.js"]
-    }],
-    "web_accessible_resources": [
-      "assets/cash1.wav"
-    ],
-    "permissions": [
-      "contextMenus"
-    ]
-  }
+  "manifest_version": 3,
+  "name": "Website Checker",
+  "short_name": "Checker",
+  "description": "Reload a page until specific text appears (or disappears), then alert you with a sound and a notification.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Website Checker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting", "notifications", "offscreen"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}
